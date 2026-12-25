@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="仑中音游总部活动详情。">
+  <title>活动详情｜仑中音游总部</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/noto-serif-sc-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/activities.css">
+</head>
+<body>
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="仑中音游总部首页">
+        <img class="brand-logo" src="/assets/logo.png" alt="仑中音游总部标志" width="40" height="40">
+        <span class="brand-name">仑中音游总部</span>
+      </a>
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="站点导航">
+        <a class="nav-link" href="/">首页</a>
+        <a class="nav-link" href="/activities/" aria-current="page">活动</a>
+        <a class="nav-link" href="/album/">相册</a>
+        <a class="nav-link" href="/#about">关于</a>
+        <a class="button button-primary nav-cta" href="/join/">
+          <span>加入我们</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </nav>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单" data-menu-toggle>
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="activity-detail-main" id="main">
+    <div class="shell">
+      <a class="activity-back" href="/activities/">返回活动列表</a>
+      <p class="activities-state" data-activity-state>正在加载活动……</p>
+      <article class="activity-detail" data-activity-detail hidden>
+        <img class="activity-detail-cover" data-activity-cover alt="活动配图">
+        <header class="activity-detail-head">
+          <h1 class="activity-detail-title" data-activity-title></h1>
+          <p class="activity-detail-duration" data-activity-duration></p>
+        </header>
+        <div class="activity-detail-description" data-activity-description></div>
+        <section class="activity-intros">
+          <div class="activity-intros-head">
+            <h2>内容提交</h2>
+            <p>上传一张图片和一段文字，提交你的内容。</p>
+          </div>
+          <form class="intro-form" data-intro-form novalidate>
+            <div class="intro-form-row">
+              <label for="intro-image">图片</label>
+              <input id="intro-image" name="image" type="file" accept="image/jpeg,image/png" required>
+            </div>
+            <div class="intro-form-row">
+              <label for="intro-text">内容</label>
+              <textarea id="intro-text" name="text" rows="4" maxlength="1000" required></textarea>
+            </div>
+            <div class="intro-form-actions">
+              <button class="button button-primary" type="submit">提交内容</button>
+              <span class="intro-status" data-intro-status role="status"></span>
+            </div>
+          </form>
+          <div class="intro-list" data-intro-list></div>
+          <p class="activities-state" data-intro-empty hidden>还没有内容提交，来写第一条吧。</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script src="/assets/main.js" defer></script>
+  <script src="/assets/activity-detail.js" defer></script>
+</body>
+</html>
