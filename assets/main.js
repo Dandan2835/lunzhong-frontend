@@ -113,3 +113,52 @@
     });
   });
 })();
+
+(() => {
+  const login = document.querySelector("[data-auth-login]");
+  const logout = document.querySelector("[data-auth-logout]");
+  if (!login && !logout) {
+    return;
+  }
+
+  const isAuthPage = location.pathname.startsWith("/login/") || location.pathname.startsWith("/register/");
+  const current = location.pathname + location.search;
+
+  const apply = (username) => {
+    window.LunzhongUser = username;
+    if (username) {
+      if (login) {
+        login.textContent = username;
+        login.href = "/login/";
+        login.title = "已登录：" + username;
+        login.hidden = false;
+      }
+      if (logout) {
+        logout.hidden = false;
+      }
+      return;
+    }
+
+    if (login) {
+      login.textContent = "登录";
+      login.href = isAuthPage ? "/login/" : "/login/?next=" + encodeURIComponent(current);
+      login.title = "";
+      login.hidden = false;
+    }
+    if (logout) {
+      logout.hidden = true;
+    }
+  };
+
+  window.LunzhongAuthReady = fetch("/api/auth/me", { headers: { "Accept": "application/json" } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      const username = data && data.authenticated ? data.username : "";
+      apply(username);
+      return username;
+    })
+    .catch(() => {
+      apply("");
+      return "";
+    });
+})();

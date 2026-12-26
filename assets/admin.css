@@ -33,7 +33,7 @@
 }
 
 .admin-link-quiet {
-  color: var(--red-ink);
+  color: var(--blue);
 }
 
 .admin-main {
@@ -52,10 +52,6 @@
   align-items: center;
   margin-bottom: clamp(26px, 5vh, 40px);
   text-align: center;
-}
-
-.admin-heading .accent {
-  margin-inline: auto;
 }
 
 .admin-heading h1 {
@@ -167,10 +163,10 @@
 .admin-error {
   margin-bottom: 18px;
   padding: 12px 14px;
-  border: 1px solid #f1c7cf;
+  border: 1px solid var(--danger-line);
   border-radius: 10px;
-  color: var(--red-ink);
-  background: #fff5f7;
+  color: var(--danger);
+  background: var(--danger-soft);
 }
 
 .admin-login-body {
@@ -215,9 +211,6 @@
   border-radius: 50%;
 }
 
-.admin-login-card .accent {
-  margin-inline: auto;
-}
 
 .admin-login-card h1 {
   margin: 0;
@@ -276,7 +269,7 @@
 
 .admin-hint {
   margin: 16px 0 0;
-  color: var(--red-ink);
+  color: var(--danger);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -300,10 +293,6 @@
   .admin-heading {
     align-items: flex-start;
     text-align: left;
-  }
-
-  .admin-heading .accent {
-    margin-inline: 0;
   }
 
   .admin-header-actions {
@@ -428,7 +417,7 @@
 }
 
 .admin-form-status[data-state="error"] {
-  color: var(--red-ink);
+  color: var(--danger);
 }
 
 .admin-form-status[data-state="success"] {
@@ -505,6 +494,59 @@
   padding: 0 20px 20px;
 }
 
+.admin-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-submission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.admin-submission-actions .button {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.admin-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-comment {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.admin-comment-meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.admin-comment-author {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-comment-text {
+  margin: 6px 0 10px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .admin-submission {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -571,6 +613,10 @@
     height: auto;
     min-height: 0;
   }
+
+  .admin-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 700px) {
@@ -589,5 +635,9 @@
 
   .admin-activity-body {
     padding: 16px;
+  }
+
+  .admin-gallery {
+    grid-template-columns: 1fr;
   }
 }

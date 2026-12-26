@@ -4,56 +4,6 @@
     return;
   }
 
-  const lightbox = document.createElement("div");
-  lightbox.className = "album-lightbox";
-  lightbox.hidden = true;
-  lightbox.setAttribute("role", "dialog");
-  lightbox.setAttribute("aria-modal", "true");
-  lightbox.setAttribute("aria-label", "照片预览");
-
-  const lightboxImage = document.createElement("img");
-  lightboxImage.alt = "照片大图";
-
-  const closeButton = document.createElement("button");
-  closeButton.type = "button";
-  closeButton.className = "album-lightbox-close";
-  closeButton.textContent = "×";
-  closeButton.setAttribute("aria-label", "关闭");
-
-  lightbox.append(lightboxImage, closeButton);
-  document.body.append(lightbox);
-
-  let lastFocused = null;
-
-  const openLightbox = (url) => {
-    lightboxImage.src = url;
-    lightbox.hidden = false;
-    document.body.classList.add("lightbox-open");
-    lastFocused = document.activeElement;
-    closeButton.focus();
-  };
-
-  const closeLightbox = () => {
-    lightbox.hidden = true;
-    lightboxImage.removeAttribute("src");
-    document.body.classList.remove("lightbox-open");
-    if (lastFocused && typeof lastFocused.focus === "function") {
-      lastFocused.focus();
-    }
-  };
-
-  closeButton.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !lightbox.hidden) {
-      closeLightbox();
-    }
-  });
-
   const formatDate = (value) => {
     const parts = String(value).split("-");
     if (parts.length !== 3) {
@@ -70,38 +20,43 @@
     timeline.replaceChildren(state);
   };
 
+  const createThumb = (item, alt, ariaLabel) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "album-thumb";
+    button.setAttribute("aria-label", ariaLabel);
+
+    const image = document.createElement("img");
+    image.src = item.thumbUrl;
+    image.alt = alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    if (item.width && item.height) {
+      image.width = item.width;
+      image.height = item.height;
+    }
+
+    button.append(image);
+    button.addEventListener("click", () => window.PhotoViewer.open(item.fullUrl, "photo", item.id));
+    return button;
+  };
+
   const renderGroups = (groups) => {
     const fragment = document.createDocumentFragment();
     for (const group of groups) {
+      const dateLabel = formatDate(group.date);
       const section = document.createElement("section");
       section.className = "album-group";
 
       const date = document.createElement("h2");
       date.className = "album-date";
-      date.textContent = formatDate(group.date);
+      date.textContent = dateLabel;
 
       const grid = document.createElement("div");
       grid.className = "album-grid";
 
       for (const item of group.items) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "album-thumb";
-        button.setAttribute("aria-label", "查看 " + formatDate(group.date) + " 的照片");
-
-        const image = document.createElement("img");
-        image.src = item.thumbUrl;
-        image.alt = formatDate(group.date) + "的活动照片";
-        image.loading = "lazy";
-        image.decoding = "async";
-        if (item.width && item.height) {
-          image.width = item.width;
-          image.height = item.height;
-        }
-
-        button.append(image);
-        button.addEventListener("click", () => openLightbox(item.fullUrl));
-        grid.append(button);
+        grid.append(createThumb(item, dateLabel + "的活动照片", "查看 " + dateLabel + " 的照片"));
       }
 
       section.append(date, grid);

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#39c5bb">
+  <meta name="description" content="向仑中音游总部画廊提交作品，填写作者名并选择一张图片。">
+  <title>提交作品｜仑中音游总部</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/noto-serif-sc-700.woff2?v=20261226-11" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css?v=20261226-11">
+  <link rel="stylesheet" href="/assets/album.css?v=20261226-11">
+</head>
+<body>
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="仑中音游总部首页">
+        <img class="brand-logo" src="/assets/logo.png" alt="仑中音游总部标志" width="40" height="40">
+        <span class="brand-name">仑中音游总部</span>
+      </a>
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="站点导航">
+        <a class="nav-link" href="/">首页</a>
+        <a class="nav-link" href="/activities/">活动</a>
+        <a class="nav-link" href="/album/" aria-current="page">图库</a>
+        <a class="nav-link" href="/#about">关于</a>
+        <a class="nav-link" href="/login/" data-auth-login>登录</a>
+        <a class="nav-link" href="/logout" data-auth-logout hidden>退出</a>
+        <a class="button button-primary nav-cta" href="/join/">
+          <span>加入我们</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </nav>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单" data-menu-toggle>
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="upload-main" id="main">
+    <div class="shell upload-shell">
+      <header class="upload-header">
+        <h1 class="upload-title">提交作品</h1>
+        <p class="upload-lead">填写作者名并选择一张图片，提交后需要管理员审核，审核通过后才会出现在画廊里。</p>
+      </header>
+      <form class="upload-form" data-gallery-upload-form novalidate>
+        <div class="upload-author">
+          <label for="gallery-author">作者名</label>
+          <input id="gallery-author" name="author" type="text" maxlength="40" autocomplete="nickname" placeholder="写下你的作者名" required data-gallery-author>
+        </div>
+        <label class="upload-picker" for="gallery-file">
+          <span class="upload-picker-title">选择作品图片</span>
+          <span class="upload-picker-hint">支持 JPG、PNG</span>
+        </label>
+        <input class="upload-input" id="gallery-file" name="image" type="file" accept="image/jpeg,image/png" data-gallery-file>
+        <div class="upload-selection" data-gallery-selection></div>
+        <div class="upload-actions">
+          <button class="button button-primary" type="submit">提交作品</button>
+          <a class="button upload-back" href="/album/gallery/">返回画廊</a>
+        </div>
+        <p class="upload-status" data-gallery-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="/assets/main.js?v=20261226-11" defer></script>
+  <script src="/assets/gallery-upload.js?v=20261226-11" defer></script>
+</body>
+</html>

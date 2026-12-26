@@ -128,11 +128,6 @@
       return;
     }
 
-    if (image.size > 10 * 1024 * 1024) {
-      setStatus("图片不能超过 10MB。", "error");
-      return;
-    }
-
     const button = form.querySelector("button[type='submit']");
     button.disabled = true;
     setStatus("正在提交……");

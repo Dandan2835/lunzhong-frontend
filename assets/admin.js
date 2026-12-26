@@ -66,7 +66,7 @@
     article.className = "admin-photo";
 
     const image = document.createElement("img");
-    image.src = "/api/media/" + encodeURIComponent(item.id) + "?thumb=1";
+    image.src = "/api/media/" + encodeURIComponent(item.id) + "?thumb=1&v=20261226-9";
     image.alt = "待审核照片";
     image.loading = "lazy";
     image.decoding = "async";
@@ -128,6 +128,126 @@
   };
 
   load();
+})();
+
+(() => {
+  const list = document.querySelector("[data-admin-photos]");
+  const empty = document.querySelector("[data-admin-photos-empty]");
+  const error = document.querySelector("[data-admin-photos-error]");
+  if (!list || !empty || !error) {
+    return;
+  }
+
+  const showError = (message) => {
+    error.textContent = message;
+    error.hidden = false;
+  };
+
+  const clearError = () => {
+    error.hidden = true;
+    error.textContent = "";
+  };
+
+  const formatDate = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+
+    return date.toLocaleString("zh-CN", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  };
+
+  const makePhoto = (item, reload) => {
+    const article = document.createElement("article");
+    article.className = "admin-photo";
+
+    const image = document.createElement("img");
+    image.src = "/api/media/" + encodeURIComponent(item.id) + "?thumb=1&v=20261226-7";
+    image.alt = "相册照片";
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const body = document.createElement("div");
+    body.className = "admin-photo-body";
+
+    const meta = document.createElement("p");
+    meta.className = "admin-photo-meta";
+    meta.textContent = "上传于 " + formatDate(item.uploadedAt);
+
+    const name = document.createElement("p");
+    name.className = "admin-photo-name";
+    name.textContent = item.name || "未命名文件";
+
+    const actions = document.createElement("div");
+    actions.className = "admin-photo-actions";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button button-ghost admin-delete";
+    remove.textContent = "删除照片";
+    remove.addEventListener("click", async () => {
+      if (!window.confirm("确定删除这张相册照片吗？")) {
+        return;
+      }
+
+      clearError();
+      remove.disabled = true;
+      try {
+        const response = await fetch("/api/admin/photos/" + encodeURIComponent(item.id), {
+          method: "DELETE",
+          headers: { "X-Admin-Request": "1" }
+        });
+        if (response.status === 401) {
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("delete failed");
+        }
+
+        await reload();
+      } catch {
+        showError("删除失败，请稍后再试。");
+        remove.disabled = false;
+      }
+    });
+
+    actions.append(remove);
+    body.append(meta, name, actions);
+    article.append(image, body);
+    return article;
+  };
+
+  const loadPhotos = async () => {
+    clearError();
+    try {
+      const response = await fetch("/api/admin/photos", { headers: { "Accept": "application/json" } });
+      if (response.status === 401) {
+        window.location.href = "/admin/login";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("load failed");
+      }
+
+      const data = await response.json();
+      const items = Array.isArray(data.items) ? data.items : [];
+      list.replaceChildren(...items.map((item) => makePhoto(item, loadPhotos)));
+      empty.hidden = items.length !== 0;
+    } catch {
+      showError("相册照片加载失败，请刷新页面重试。");
+    }
+  };
+
+  loadPhotos();
 })();
 
 (() => {
@@ -346,11 +466,6 @@
       return;
     }
 
-    if (cover.size > 10 * 1024 * 1024) {
-      setStatus("配图不能超过 10MB。", "error");
-      return;
-    }
-
     const button = form.querySelector("button[type='submit']");
     button.disabled = true;
     setStatus("正在上传活动……");
@@ -381,4 +496,370 @@
   });
 
   loadActivities();
+})();
+
+(() => {
+  const list = document.querySelector("[data-admin-gallery]");
+  const empty = document.querySelector("[data-gallery-empty]");
+  const error = document.querySelector("[data-gallery-error]");
+  if (!list || !empty || !error) {
+    return;
+  }
+
+  const showError = (message) => {
+    error.textContent = message;
+    error.hidden = false;
+  };
+
+  const clearError = () => {
+    error.hidden = true;
+    error.textContent = "";
+  };
+
+  const formatDate = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+
+    return date.toLocaleString("zh-CN", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  };
+
+  const makeGalleryItem = (item, reload) => {
+    const article = document.createElement("article");
+    article.className = "admin-submission";
+
+    const image = document.createElement("img");
+    image.src = item.thumbUrl;
+    image.alt = "画廊作品";
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const body = document.createElement("div");
+    body.className = "admin-submission-body";
+
+    const author = document.createElement("p");
+    author.className = "admin-submission-text";
+    author.textContent = "作者：" + item.author;
+
+    const meta = document.createElement("p");
+    meta.className = "admin-submission-meta";
+    meta.textContent = "上传于 " + formatDate(item.uploadedAt);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button button-ghost admin-delete";
+    remove.textContent = "删除作品";
+    remove.addEventListener("click", async () => {
+      if (!window.confirm("确定删除这幅画廊作品吗？")) {
+        return;
+      }
+
+      clearError();
+      remove.disabled = true;
+      try {
+        const response = await fetch("/api/admin/gallery/" + encodeURIComponent(item.id), {
+          method: "DELETE",
+          headers: { "X-Admin-Request": "1" }
+        });
+        if (response.status === 401) {
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("delete failed");
+        }
+
+        await reload();
+      } catch {
+        showError("删除失败，请稍后再试。");
+        remove.disabled = false;
+      }
+    });
+
+    body.append(author, meta, remove);
+    article.append(image, body);
+    return article;
+  };
+
+  const loadGallery = async () => {
+    clearError();
+    try {
+      const response = await fetch("/api/admin/gallery", { headers: { "Accept": "application/json" } });
+      if (response.status === 401) {
+        window.location.href = "/admin/login";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("load failed");
+      }
+
+      const data = await response.json();
+      const items = Array.isArray(data.items) ? data.items : [];
+      list.replaceChildren(...items.map((item) => makeGalleryItem(item, loadGallery)));
+      empty.hidden = items.length !== 0;
+    } catch {
+      showError("画廊加载失败，请刷新页面重试。");
+    }
+  };
+
+  document.addEventListener("admin-gallery-updated", loadGallery);
+  loadGallery();
+})();
+
+(() => {
+  const list = document.querySelector("[data-admin-gallery-pending]");
+  const count = document.querySelector("[data-gallery-pending-count]");
+  const empty = document.querySelector("[data-gallery-pending-empty]");
+  const error = document.querySelector("[data-gallery-pending-error]");
+  if (!list || !count || !empty || !error) {
+    return;
+  }
+
+  const showError = (message) => {
+    error.textContent = message;
+    error.hidden = false;
+  };
+
+  const clearError = () => {
+    error.hidden = true;
+    error.textContent = "";
+  };
+
+  const formatDate = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+
+    return date.toLocaleString("zh-CN", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  };
+
+  const handle = async (item, action, article, approve, reject) => {
+    clearError();
+    approve.disabled = true;
+    reject.disabled = true;
+    try {
+      const response = await fetch("/api/admin/gallery/" + encodeURIComponent(item.id) + "/" + action, {
+        method: "POST",
+        headers: { "X-Admin-Request": "1" }
+      });
+      if (response.status === 401) {
+        window.location.href = "/admin/login";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("request failed");
+      }
+
+      article.remove();
+      const remaining = list.querySelectorAll(".admin-submission").length;
+      count.textContent = String(remaining);
+      empty.hidden = remaining !== 0;
+      document.dispatchEvent(new Event("admin-gallery-updated"));
+    } catch {
+      showError("操作失败，请稍后再试。");
+      approve.disabled = false;
+      reject.disabled = false;
+    }
+  };
+
+  const makePending = (item) => {
+    const article = document.createElement("article");
+    article.className = "admin-submission";
+
+    const image = document.createElement("img");
+    image.src = item.thumbUrl;
+    image.alt = "待审核画廊作品";
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const body = document.createElement("div");
+    body.className = "admin-submission-body";
+
+    const author = document.createElement("p");
+    author.className = "admin-submission-text";
+    author.textContent = "作者：" + item.author;
+
+    const meta = document.createElement("p");
+    meta.className = "admin-submission-meta";
+    meta.textContent = "提交于 " + formatDate(item.uploadedAt);
+
+    const actions = document.createElement("div");
+    actions.className = "admin-submission-actions";
+
+    const approve = document.createElement("button");
+    approve.type = "button";
+    approve.className = "button button-primary";
+    approve.textContent = "通过";
+
+    const reject = document.createElement("button");
+    reject.type = "button";
+    reject.className = "button button-ghost";
+    reject.textContent = "拒绝";
+
+    approve.addEventListener("click", () => handle(item, "approve", article, approve, reject));
+    reject.addEventListener("click", async () => {
+      if (!window.confirm("确定拒绝并删除这幅画廊作品吗？")) {
+        return;
+      }
+
+      await handle(item, "reject", article, approve, reject);
+    });
+
+    actions.append(approve, reject);
+    body.append(author, meta, actions);
+    article.append(image, body);
+    return article;
+  };
+
+  const loadPending = async () => {
+    clearError();
+    try {
+      const response = await fetch("/api/admin/gallery/pending", { headers: { "Accept": "application/json" } });
+      if (response.status === 401) {
+        window.location.href = "/admin/login";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("load failed");
+      }
+
+      const data = await response.json();
+      const items = Array.isArray(data.items) ? data.items : [];
+      list.replaceChildren(...items.map(makePending));
+      count.textContent = String(items.length);
+      empty.hidden = items.length !== 0;
+    } catch {
+      showError("画廊审核加载失败，请刷新页面重试。");
+    }
+  };
+
+  loadPending();
+})();
+
+(() => {
+  const list = document.querySelector("[data-admin-comments]");
+  const empty = document.querySelector("[data-admin-comments-empty]");
+  const error = document.querySelector("[data-admin-comments-error]");
+  if (!list || !empty || !error) {
+    return;
+  }
+
+  const showError = (message) => {
+    error.textContent = message;
+    error.hidden = false;
+  };
+
+  const clearError = () => {
+    error.hidden = true;
+    error.textContent = "";
+  };
+
+  const formatDate = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+
+    return date.toLocaleString("zh-CN", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  };
+
+  const makeComment = (item, reload) => {
+    const article = document.createElement("article");
+    article.className = "admin-comment";
+
+    const meta = document.createElement("p");
+    meta.className = "admin-comment-meta";
+    meta.textContent = item.targetLabel + " · " + formatDate(item.createdAt);
+
+    const author = document.createElement("p");
+    author.className = "admin-comment-author";
+    author.textContent = item.author;
+
+    const text = document.createElement("p");
+    text.className = "admin-comment-text";
+    text.textContent = item.text;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button button-ghost admin-delete";
+    remove.textContent = "删除评论";
+    remove.addEventListener("click", async () => {
+      if (!window.confirm("确定删除这条评论吗？")) {
+        return;
+      }
+
+      clearError();
+      remove.disabled = true;
+      try {
+        const response = await fetch("/api/admin/comments/" + encodeURIComponent(item.id), {
+          method: "DELETE",
+          headers: { "X-Admin-Request": "1" }
+        });
+        if (response.status === 401) {
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("delete failed");
+        }
+
+        await reload();
+      } catch {
+        showError("删除失败，请稍后再试。");
+        remove.disabled = false;
+      }
+    });
+
+    article.append(meta, author, text, remove);
+    return article;
+  };
+
+  const loadComments = async () => {
+    clearError();
+    try {
+      const response = await fetch("/api/admin/comments", { headers: { "Accept": "application/json" } });
+      if (response.status === 401) {
+        window.location.href = "/admin/login";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("load failed");
+      }
+
+      const data = await response.json();
+      const items = Array.isArray(data.items) ? data.items : [];
+      list.replaceChildren(...items.map((item) => makeComment(item, loadComments)));
+      empty.hidden = items.length !== 0;
+    } catch {
+      showError("评论加载失败，请刷新页面重试。");
+    }
+  };
+
+  loadComments();
 })();

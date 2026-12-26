@@ -9,7 +9,6 @@
   const status = form.querySelector("[data-upload-status]");
   const submit = form.querySelector("button[type='submit']");
   const maxFiles = 9;
-  const maxBytes = 10 * 1024 * 1024;
 
   const formatSize = (bytes) => {
     if (bytes >= 1024 * 1024) {
@@ -43,9 +42,6 @@
         return "只能上传 JPG 或 PNG 图片。";
       }
 
-      if (file.size > maxBytes) {
-        return "单张图片不能超过 10MB。";
-      }
     }
 
     return "";

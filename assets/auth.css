@@ -1,0 +1,132 @@
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(36px, 6vh, 72px) clamp(48px, 8vh, 88px);
+}
+
+.auth-card {
+  width: min(100% - var(--gutter) * 2, 460px);
+  padding: clamp(24px, 5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(18, 52, 59, .08);
+  animation: rise .6s var(--ease) both;
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.auth-lead {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-field label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.auth-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+
+.auth-field input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-color: var(--blue);
+}
+
+.auth-card .button {
+  width: 100%;
+  min-height: 44px;
+}
+
+.auth-card .button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.auth-status {
+  min-height: 22px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.auth-status[data-state="error"] {
+  color: var(--danger);
+}
+
+.auth-status[data-state="success"] {
+  color: var(--blue);
+}
+
+.auth-alt {
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-alt a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.auth-session {
+  margin-top: 24px;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-session p {
+  margin: 0;
+}
+
+.auth-form[hidden],
+.auth-alt[hidden],
+.auth-session[hidden] {
+  display: none;
+}
+
+.nav-link[hidden] {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    border-radius: 16px;
+  }
+}

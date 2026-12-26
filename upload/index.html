@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta name="robots" content="noindex, nofollow">
-    
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#39c5bb">
   <meta name="description" content="上传照片到仑中音游总部相册，提交后由管理员审核。">
   <title>上传照片｜仑中音游总部</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="preload" href="/assets/fonts/noto-serif-sc-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css">
-  <link rel="stylesheet" href="/assets/album.css">
+  <link rel="preload" href="/assets/fonts/noto-serif-sc-700.woff2?v=20261226-11" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css?v=20261226-11">
+  <link rel="stylesheet" href="/assets/album.css?v=20261226-11">
 </head>
 <body>
   <header class="site-header" data-header>
@@ -23,8 +21,10 @@
       <nav class="site-nav" id="site-nav" data-site-nav aria-label="站点导航">
         <a class="nav-link" href="/">首页</a>
         <a class="nav-link" href="/activities/">活动</a>
-        <a class="nav-link" href="/album/" aria-current="page">相册</a>
+        <a class="nav-link" href="/album/" aria-current="page">图库</a>
         <a class="nav-link" href="/#about">关于</a>
+        <a class="nav-link" href="/login/" data-auth-login>登录</a>
+        <a class="nav-link" href="/logout" data-auth-logout hidden>退出</a>
         <a class="button button-primary nav-cta" href="/join/">
           <span>加入我们</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -40,27 +40,26 @@
   <main class="upload-main" id="main">
     <div class="shell upload-shell">
       <header class="upload-header">
-        <span class="accent" aria-hidden="true"></span>
         <h1 class="upload-title">上传照片</h1>
         <p class="upload-lead">照片提交后需要管理员审核，审核通过后会出现在相册里。</p>
       </header>
       <form class="upload-form" data-upload-form novalidate>
         <label class="upload-picker" for="upload-files">
           <span class="upload-picker-title">选择照片</span>
-          <span class="upload-picker-hint">支持 JPG、PNG，单张不超过 10MB，一次最多 9 张</span>
+          <span class="upload-picker-hint">支持 JPG、PNG，一次最多 9 张</span>
         </label>
         <input class="upload-input" id="upload-files" name="files" type="file" accept="image/jpeg,image/png" multiple data-upload-files>
         <div class="upload-selection" data-upload-selection></div>
         <div class="upload-actions">
           <button class="button button-primary" type="submit">提交审核</button>
-          <a class="button upload-back" href="/album/">返回相册</a>
+          <a class="button upload-back" href="/album/photos/">返回相册</a>
         </div>
         <p class="upload-status" data-upload-status role="status" aria-live="polite"></p>
       </form>
     </div>
   </main>
 
-  <script src="/assets/main.js" defer></script>
-  <script src="/assets/upload.js" defer></script>
+  <script src="/assets/main.js?v=20261226-11" defer></script>
+  <script src="/assets/upload.js?v=20261226-11" defer></script>
 </body>
 </html>

@@ -13,10 +13,6 @@
   animation: rise .8s var(--ease) both;
 }
 
-.activities-header .accent {
-  margin-inline: auto;
-}
-
 .activities-title-row {
   display: flex;
   align-items: center;
@@ -288,7 +284,7 @@
 }
 
 .intro-status[data-state="error"] {
-  color: var(--red-ink);
+  color: var(--danger);
 }
 
 .intro-status[data-state="success"] {
@@ -373,7 +369,4 @@
     text-align: left;
   }
 
-  .activities-header .accent {
-    margin-inline: 0;
-  }
 }
