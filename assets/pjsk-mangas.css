@@ -35,7 +35,7 @@
 
 .manga-card-media {
   position: relative;
-  aspect-ratio: 1244 / 4096;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--mist);
 }
