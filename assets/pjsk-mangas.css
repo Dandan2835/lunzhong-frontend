@@ -88,6 +88,39 @@
   padding-block: clamp(20px, 4vh, 40px) clamp(40px, 7vh, 72px);
 }
 
+.manga-topbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: clamp(12px, 2vh, 20px);
+}
+
+.manga-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+
+.manga-back-button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--mist);
+}
+
+.manga-back-button .icon {
+  width: 18px;
+  height: 18px;
+}
+
 .manga-switcher {
   display: flex;
   align-items: center;
