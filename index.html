@@ -5,11 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#39c5bb">
+  <meta name="description" content="仑中音游总部官方网站，这里有音游资源、活动和同好。">
   <title>仑中音游总部</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="preload" href="/assets/fonts/noto-serif-sc-700.woff2?v=20261226-15" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/chibi-miku.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/style.css?v=20261226-15">
+  <link rel="preload" href="/assets/fonts/noto-serif-sc-700.woff2?v=20261226-18" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css?v=20261226-18">
+  <link rel="stylesheet" href="/assets/home.css?v=20261226-18">
 </head>
 <body>
   <header class="site-header" data-header>
@@ -37,15 +38,32 @@
     </div>
   </header>
 
-  <main class="stage" id="main">
-    <div class="hero">
-      <h1 class="hero-title">神秘活动正在筹备中<span class="hero-dots">……</span></h1>
-      <div class="hero-art">
-        <img src="/assets/chibi-miku.jpg" alt="Q版初音未来" width="1246" height="1042" fetchpriority="high" decoding="async">
+  <main class="home-main" id="main">
+    <h1 class="visually-hidden">仑中音游总部</h1>
+    <section class="home-intro-section">
+      <div class="shell home-intro">
+        <p class="home-intro-text">这里是仑中音游总部官方网站！这里有各种音游资源，还有活动等着你和小伙伴们一起参加！<strong class="home-intro-call">Let's play！！！</strong></p>
       </div>
-    </div>
+    </section>
+
+    <section class="home-section home-activities-section" aria-labelledby="home-activities-title">
+      <div class="shell">
+        <h2 class="home-section-title" id="home-activities-title">近期活动</h2>
+        <ul class="home-activity-list" data-home-activities hidden></ul>
+        <p class="home-state" data-home-activities-state role="status">正在加载近期活动…</p>
+      </div>
+    </section>
+
+    <section class="home-section home-kaleid-section" aria-label="KALEID×SCOPE">
+      <div class="shell">
+        <a class="home-kaleid-link" href="/kaleidxscope/" aria-label="KALEID×SCOPE">
+          <img src="/assets/kaleidxscope.jpg" alt="KALEID×SCOPE" width="1096" height="289" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </section>
   </main>
 
-  <script src="/assets/main.js?v=20261226-15" defer></script>
+  <script src="/assets/main.js?v=20261226-18" defer></script>
+  <script src="/assets/home.js?v=20261226-18" defer></script>
 </body>
 </html>
