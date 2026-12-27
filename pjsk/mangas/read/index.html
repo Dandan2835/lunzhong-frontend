@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#39c5bb">
+  <meta name="description" content="阅读《初音未来：缤纷舞台》的四格漫画。">
+  <title>四格漫画阅读｜仑中音游总部</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/noto-serif-sc-700.woff2?v=20261226-11" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css?v=20261226-11">
+  <link rel="stylesheet" href="/assets/pjsk.css?v=20261227-1">
+  <link rel="stylesheet" href="/assets/pjsk-mangas.css?v=20261227-1">
+</head>
+<body>
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="仑中音游总部首页">
+        <img class="brand-logo" src="/assets/logo.png" alt="仑中音游总部标志" width="40" height="40">
+        <span class="brand-name">仑中音游总部</span>
+      </a>
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="站点导航">
+        <a class="nav-link" href="/">首页</a>
+        <a class="nav-link" href="/activities/">活动</a>
+        <a class="nav-link" href="/album/">图库</a>
+        <a class="nav-link" href="/#about">关于</a>
+        <a class="nav-link" href="/login/" data-auth-login>登录</a>
+        <a class="nav-link" href="/logout" data-auth-logout hidden>退出</a>
+        <a class="button button-primary nav-cta" href="/join/">
+          <span>加入我们</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </nav>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单" data-menu-toggle>
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="manga-main" id="main">
+    <div class="shell">
+      <nav class="manga-switcher" aria-label="话数切换">
+        <a class="manga-switch-button" data-manga-prev href="/pjsk/mangas/" aria-label="上一话">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+          <span>上一话</span>
+        </a>
+        <label class="manga-switch-label">
+          <span class="manga-sr-only">输入话数</span>
+          <input class="manga-switch-input" data-manga-input type="number" inputmode="numeric" min="1" step="1" aria-label="输入话数">
+        </label>
+        <a class="manga-switch-button" data-manga-next href="/pjsk/mangas/" aria-label="下一话">
+          <span>下一话</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </nav>
+
+      <p class="manga-note" data-manga-note hidden></p>
+
+      <figure class="manga-stage">
+        <img class="manga-image" data-manga-image alt="" loading="eager" decoding="async">
+      </figure>
+
+      <div class="manga-footer">
+        <a class="manga-source-button" data-manga-source href="https://pjsk.moe/zh-cn/manga/" target="_blank" rel="noopener noreferrer">
+          <span>查看来源</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-9 9M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/></svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/main.js?v=20261226-11" defer></script>
+  <script src="/assets/pjsk-mangas.js?v=20261227-1" defer></script>
+</body>
+</html>

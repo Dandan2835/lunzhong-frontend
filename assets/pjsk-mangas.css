@@ -1,0 +1,269 @@
+/* 四格漫画列表 */
+.manga-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+.manga-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(22, 34, 43, .06);
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+  animation: rise .6s var(--ease) both;
+}
+
+.manga-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 40px rgba(22, 34, 43, .1);
+  transform: translateY(-1px);
+}
+
+.manga-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.manga-card-media {
+  position: relative;
+  aspect-ratio: 1244 / 4096;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+/* 长图预览：取上部内容，避免整列被拉得太高 */
+.manga-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.manga-card-media.is-broken {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.manga-card-media.is-broken img {
+  display: none;
+}
+
+.manga-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+
+.manga-card-episode {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.manga-card-hint {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+/* 阅读页 */
+.manga-main {
+  flex: 1;
+  padding-block: clamp(20px, 4vh, 40px) clamp(40px, 7vh, 72px);
+}
+
+.manga-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  margin-bottom: clamp(18px, 3vh, 28px);
+}
+
+.manga-switch-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+
+.manga-switch-button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--mist);
+}
+
+.manga-switch-button[aria-disabled="true"] {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.manga-switch-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.manga-switch-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 隐藏 number 输入的自带上下箭头 */
+.manga-switch-input::-webkit-outer-spin-button,
+.manga-switch-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.manga-switch-input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.manga-note {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: center;
+}
+
+.manga-stage {
+  margin: 0 auto;
+  width: min(100%, 620px);
+  padding: 0;
+}
+
+.manga-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(22, 34, 43, .1);
+}
+
+.manga-stage.is-broken {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.manga-stage.is-broken img {
+  display: none;
+}
+
+.manga-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(20px, 4vh, 32px);
+}
+
+.manga-source-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .15s, background-color .15s;
+}
+
+.manga-source-button:hover {
+  border-color: var(--red-ink);
+  background: var(--red-ink);
+}
+
+.manga-source-button .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.manga-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .manga-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .manga-card-body {
+    padding: 10px 12px 12px;
+  }
+
+  .manga-card-episode {
+    font-size: 13px;
+  }
+
+  .manga-card-hint {
+    display: none;
+  }
+
+  .manga-switch-button span {
+    display: none;
+  }
+
+  .manga-switch-button {
+    padding: 0 12px;
+  }
+}
