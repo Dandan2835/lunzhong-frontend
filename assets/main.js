@@ -7,17 +7,21 @@
     return;
   }
 
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
   const closeMenu = () => {
-    if (!nav.classList.contains("is-open")) {
+    if (!isOpen()) {
       return;
     }
-    nav.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "打开菜单");
+    nav.classList.remove("is-open");
+    nav.inert = true;
   };
 
   const openMenu = () => {
     nav.classList.add("is-open");
+    nav.inert = false;
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "关闭菜单");
   };
@@ -58,6 +62,8 @@
   } else {
     desktop.addListener(handleViewportChange);
   }
+
+  nav.inert = !isOpen();
 
   syncHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
