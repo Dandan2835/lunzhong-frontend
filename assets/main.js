@@ -7,7 +7,13 @@
     return;
   }
 
+  const desktop = window.matchMedia("(min-width: 901px)");
+
   const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+  const syncInert = () => {
+    nav.inert = desktop.matches ? false : !isOpen();
+  };
 
   const closeMenu = () => {
     if (!isOpen()) {
@@ -16,14 +22,14 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "打开菜单");
     nav.classList.remove("is-open");
-    nav.inert = true;
+    syncInert();
   };
 
   const openMenu = () => {
     nav.classList.add("is-open");
-    nav.inert = false;
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "关闭菜单");
+    syncInert();
   };
 
   const syncHeader = () => {
@@ -50,11 +56,11 @@
     }
   });
 
-  const desktop = window.matchMedia("(min-width: 901px)");
   const handleViewportChange = (event) => {
     if (event.matches) {
       closeMenu();
     }
+    syncInert();
   };
 
   if (desktop.addEventListener) {
@@ -63,7 +69,7 @@
     desktop.addListener(handleViewportChange);
   }
 
-  nav.inert = !isOpen();
+  syncInert();
 
   syncHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
