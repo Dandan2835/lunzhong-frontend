@@ -175,7 +175,6 @@ button {
 
 .nav-link {
   position: relative;
-  display: block;
   padding: 8px 12px;
   border-radius: 6px;
   color: var(--ink-soft);
@@ -184,10 +183,6 @@ button {
   line-height: 1.5;
   text-decoration: none;
   transition: color .15s, background-color .15s;
-}
-
-.nav-link:active {
-  color: var(--blue);
 }
 
 .nav-link:hover {
@@ -233,10 +228,6 @@ button {
   transform: translateY(1px);
 }
 
-.nav-cta:active {
-  background: var(--red-ink);
-  transform: scale(.98);
-}
 
 .button-primary {
   color: #fff;
@@ -303,20 +294,8 @@ button {
 
 .menu-toggle[aria-expanded="true"] .icon-close {
   display: block;
-  animation: menu-icon-in 180ms var(--nav-easing) both;
 }
 
-@keyframes menu-icon-in {
-  from {
-    opacity: 0;
-    transform: rotate(-45deg) scale(.8);
-  }
-
-  to {
-    opacity: 1;
-    transform: rotate(0) scale(1);
-  }
-}
 
 .stage {
   flex: 1;
@@ -456,6 +435,7 @@ button {
   }
 
   .nav-link {
+    display: block;
     padding: 14px 4px;
     border-bottom: 1px solid var(--line);
     border-radius: 0;
@@ -466,9 +446,34 @@ button {
     background: transparent;
   }
 
+  .nav-link:active {
+    color: var(--blue);
+  }
+
   .nav-cta {
     min-height: 46px;
     margin: 16px 0 0;
+  }
+
+  .nav-cta:active {
+    background: var(--red-ink);
+    transform: scale(.98);
+  }
+
+  .menu-toggle[aria-expanded="true"] .icon-close {
+    animation: menu-icon-in 180ms var(--nav-easing) both;
+  }
+
+  @keyframes menu-icon-in {
+    from {
+      opacity: 0;
+      transform: rotate(-45deg) scale(.8);
+    }
+
+    to {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
