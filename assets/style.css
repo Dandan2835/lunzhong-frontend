@@ -76,6 +76,7 @@ body {
   font: 400 16px/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
 }
 
 img {
@@ -85,15 +86,21 @@ img {
 
 a {
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
   font: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :where(a, button):focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
+}
+
+:where(a, button):focus:not(:focus-visible) {
+  outline: none;
 }
 
 .shell {
