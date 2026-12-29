@@ -1,0 +1,619 @@
+/* Daily Akari 棋盘与界面样式（源自 daily-akari） */
+.da-root {
+  --da-bg: var(--paper);
+  --da-panel: #fff;
+  --da-line: var(--line);
+  --da-ink: var(--ink);
+  --da-dim: var(--ink-soft);
+  --da-white-cell: #f2efe6;
+  --da-white-ink: #2a2b30;
+  --da-lit: #ffe9a8;
+  --da-lit-strong: #ffd870;
+  --da-tent-lit: #cfe3ff;
+  --da-tent-strong: #9cc4ff;
+  --da-tent-ink: #1d4f9c;
+  --da-black-cell: #2a2c33;
+  --da-accent: var(--blue);
+  --da-ok: #1f9d55;
+  --da-ng: #c93a51;
+  --da-cell: 44px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 10px;
+  color: var(--da-ink);
+}
+
+.da-root *,
+.da-root *::before,
+.da-root *::after {
+  box-sizing: border-box;
+}
+
+
+.top {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.da-root h1 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.dates,
+.levels,
+.tools,
+.status {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.chip,
+.btn {
+  background: var(--da-panel);
+  color: var(--da-ink);
+  border: 1px solid var(--da-line);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.chip:hover,
+.btn:hover {
+  border-color: var(--line-strong);
+}
+
+.chip.date {
+  padding: 6px 8px;
+  color-scheme: light;
+}
+
+.chip.on {
+  background: var(--da-accent);
+  border-color: var(--da-accent);
+  color: #10131a;
+  font-weight: 600;
+}
+
+.btn.danger {
+  color: #ffb3b3;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.da-root main {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.board-wrap {
+  position: relative;
+}
+
+.board {
+  display: grid;
+  gap: 2px;
+  background: var(--da-line);
+  padding: 2px;
+  border-radius: 6px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cell {
+  width: var(--da-cell);
+  height: var(--da-cell);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: calc(var(--da-cell) * 0.44);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cell.black {
+  background: var(--da-black-cell);
+  color: var(--da-ink);
+  font-weight: 600;
+}
+
+.cell.black.sat {
+  color: var(--da-ok);
+}
+
+.cell.black.over {
+  color: var(--da-ng);
+  background: #3a2a2c;
+}
+
+.cell.white {
+  background: var(--da-white-cell);
+  color: var(--da-white-ink);
+  cursor: pointer;
+}
+
+.cell.white.lit {
+  background: var(--da-lit);
+}
+
+.cell.white.lamp {
+  background: var(--da-lit-strong);
+}
+
+.cell.white.lamp::after {
+  content: "";
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf2, #ffb43a 70%, #e8892a);
+  box-shadow: 0 0 10px rgba(255, 190, 90, 0.75);
+}
+
+.cell.white.clash {
+  background: #ffb2b2;
+}
+
+.cell.white.clash::after {
+  background: radial-gradient(circle at 35% 30%, #fff0f0, #ff5a5a 70%, #c22);
+  box-shadow: 0 0 10px rgba(255, 90, 90, 0.8);
+}
+
+/* 仮置き（△）。照明とは別の色で、照らす十字も同じ系統の色で塗る */
+.cell.white.tlit {
+  background: var(--da-tent-lit);
+}
+
+.cell.white.tent {
+  background: var(--da-tent-strong);
+}
+
+.cell.white.tent::after {
+  content: "△";
+  color: var(--da-tent-ink);
+  font-size: calc(var(--da-cell) * 0.5);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cell.white.tent.clash {
+  background: #ffb2b2;
+}
+
+.cell.white.tent.clash::after {
+  color: #c22;
+}
+
+.cell.black.tsat {
+  color: var(--da-tent-strong);
+}
+
+.cell.white.mark::after {
+  content: "×";
+  color: #9b998f;
+  font-size: calc(var(--da-cell) * 0.5);
+  line-height: 1;
+}
+
+.cell.white.wrong {
+  outline: 3px solid var(--da-ng);
+  outline-offset: -3px;
+}
+
+.cell.white.given {
+  box-shadow: inset 0 0 0 2px var(--da-accent);
+}
+
+.cell.white:focus-visible {
+  outline: 3px solid var(--da-accent);
+  outline-offset: -3px;
+}
+
+.board.done .cell.white {
+  cursor: default;
+}
+
+.overlay,
+.busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 13, 16, 0.72);
+  border-radius: 6px;
+  backdrop-filter: blur(2px);
+}
+
+.overlay-card {
+  text-align: center;
+  padding: 18px 22px;
+  background: var(--da-panel);
+  border: 1px solid var(--da-line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.overlay-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--da-lit-strong);
+}
+
+.overlay-body {
+  font-size: 13px;
+  color: var(--da-dim);
+  white-space: pre-line;
+}
+
+.busy {
+  font-size: 14px;
+  color: var(--da-dim);
+}
+
+/*
+ * 「隠す」はどこに書いた規則よりも強くする。
+ *
+ * これは道具箱の class で、後から足した .archive のような
+ * 「自前の display を持つ規則」と**同じ強さ**になる。同点は後勝ちなので、
+ * 素の `display: none` だと、あとから足した部品ほど隠れなくなる
+ * （2026-09-22 に過去問一覧が閉じられなくなったのが実際にこれ。
+ * クラスは付いていたので、class だけを見ていた検査は素通りした）。
+ */
+.hidden {
+  display: none !important;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--da-dim);
+  gap: 14px;
+}
+
+.stat {
+  font-variant-numeric: tabular-nums;
+}
+
+.state.ok {
+  color: var(--da-ok);
+}
+
+.state.ng {
+  color: var(--da-ng);
+}
+
+.howto {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--da-dim);
+  margin: 0;
+  max-width: 460px;
+  text-align: center;
+}
+
+/* puzz.link と行き来する欄（既定は畳んである） */
+.share {
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid var(--da-line);
+  border-radius: 10px;
+  background: var(--da-panel);
+  font-size: 12px;
+}
+
+.share > summary {
+  cursor: pointer;
+  padding: 9px 12px;
+  color: var(--da-dim);
+  list-style: none;
+}
+
+.share > summary::-webkit-details-marker {
+  display: none;
+}
+
+.share > summary::before {
+  content: "▸ ";
+}
+
+.share[open] > summary::before {
+  content: "▾ ";
+}
+
+.share-body {
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.share-note {
+  margin: 0;
+  color: var(--da-dim);
+  line-height: 1.7;
+}
+
+.share-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.link-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  background: var(--da-bg);
+  color: var(--da-ink);
+  border: 1px solid var(--da-line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.link-input:focus {
+  outline: 2px solid var(--da-accent);
+  outline-offset: 1px;
+}
+
+.btn.link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn.link.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.link-msg {
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--da-dim);
+  line-height: 1.6;
+}
+
+.link-msg.ok {
+  color: var(--da-ok);
+}
+
+.link-msg.warn {
+  color: var(--da-ng);
+}
+
+.foot {
+  font-size: 11px;
+  color: var(--ink-soft);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.foot a {
+  color: var(--ink-soft);
+}
+
+/* 過去問一覧（src/archive.js が中身を組み立てる）。 */
+.archive {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow: auto;
+  background: rgba(12, 13, 16, 0.78);
+  backdrop-filter: blur(2px);
+}
+
+.archive-card {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--da-panel);
+  border: 1px solid var(--da-line);
+  border-radius: 12px;
+}
+
+.archive-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-month {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.archive-levels {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.archive-levels .chip {
+  flex: 1;
+  padding: 7px 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 「未クリアだけ」の絞り込み（archive.js が組み立てる）。 */
+.archive-filter {
+  display: flex;
+  gap: 6px;
+}
+
+.archive-filter .chip {
+  flex: 1;
+  padding: 7px 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.archive-week,
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.archive-week {
+  font-size: 11px;
+  color: var(--da-dim);
+  text-align: center;
+}
+
+.archive-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--da-ink);
+  background: var(--da-black-cell);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.archive-day.blank {
+  background: none;
+  cursor: default;
+}
+
+.archive-day:disabled {
+  color: #9bb3b0;
+  background: #eef6f5;
+  cursor: default;
+}
+
+.archive-day.is-today {
+  border-color: var(--da-accent);
+}
+
+.archive-day.done {
+  background: #24402c;
+  color: var(--da-ok);
+}
+
+.archive-day.partial {
+  background: #3b3524;
+  color: var(--da-lit-strong);
+}
+
+.archive-day.revealed {
+  color: var(--da-dim);
+}
+
+/* 絞り込みで伏せたクリア済みの日。列をずらさないために枠だけ残す
+   （`display: none` にすると曜日の並びが崩れてカレンダーとして読めない）。 */
+.archive-day.filtered {
+  background: none;
+  border-color: #dceceb;
+  opacity: 0.25;
+}
+
+.archive-mark {
+  font-size: 10px;
+  line-height: 1;
+  min-height: 10px;
+}
+
+.archive-sum {
+  margin: 0;
+  font-size: 12px;
+  color: var(--da-dim);
+  text-align: center;
+}
+
+.archive-foot {
+  display: flex;
+}
+
+.archive-foot .btn {
+  flex: 1;
+}
+
+.archive-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* オフライン保存の状態（src/pwa.js が出し入れする）。 */
+.offline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.offline.ok {
+  color: var(--da-ok);
+}
+
+.offline.warn {
+  color: var(--da-lit-strong);
+}
+
+.offline.ng {
+  color: var(--da-ng);
+}
+
+.offline-update {
+  font: inherit;
+  color: #10131a;
+  background: var(--da-lit-strong);
+  border: 0;
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 430px) {
+  :root {
+    --cell: 34px;
+  }
+}

@@ -1,0 +1,58 @@
+/* Daily Akari 页面外壳 */
+.akari-page {
+  flex: 1;
+  padding-block: clamp(24px, 4.5vh, 44px) clamp(40px, 7vh, 72px);
+}
+
+.akari-page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(14px, 2.4vh, 22px);
+  animation: rise .8s var(--ease) both;
+}
+
+.akari-page-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.akari-back {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.akari-back:hover {
+  color: var(--blue);
+}
+
+/* 嵌入的棋盘面板 */
+.da-root {
+  width: 100%;
+}
+
+.da-root .top {
+  max-width: 560px;
+}
+
+.da-root main {
+  max-width: 560px;
+}
+
+.da-root .foot {
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.da-progress-state {
+  color: var(--ink-soft);
+  font-size: 11px;
+}
