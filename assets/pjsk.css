@@ -299,3 +299,9 @@
     display: none;
   }
 }
+
+/* 懒加载哨兵：只用于触发分批渲染，不占空间 */
+.comic-sentinel,
+.manga-sentinel {
+  height: 1px;
+}

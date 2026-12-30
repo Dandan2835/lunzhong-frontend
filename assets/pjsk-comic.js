@@ -272,5 +272,43 @@
     }
   });
 
-  grid.replaceChildren(...ids.map(makeCard));
+  /* 分批渲染：先放一小批，滚动到底部附近再追加，降低瞬时加载压力 */
+  const BATCH = 12;
+  let cursor = 0;
+  let sentinel = null;
+
+  const appendBatch = () => {
+    const slice = ids.slice(cursor, cursor + BATCH);
+    if (!slice.length) {
+      return false;
+    }
+    const fragment = document.createDocumentFragment();
+    slice.forEach((id) => fragment.append(makeCard(id)));
+    grid.append(fragment);
+    cursor += slice.length;
+    return cursor < ids.length;
+  };
+
+  appendBatch();
+
+  if ("IntersectionObserver" in window) {
+    sentinel = document.createElement("div");
+    sentinel.className = "comic-sentinel";
+    sentinel.setAttribute("aria-hidden", "true");
+    grid.after(sentinel);
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) {
+        return;
+      }
+      if (!appendBatch()) {
+        observer.disconnect();
+        sentinel.remove();
+      }
+    }, { rootMargin: "600px 0px" });
+    observer.observe(sentinel);
+  } else {
+    while (appendBatch()) {
+      /* 不支持 IntersectionObserver 时一次性补完 */
+    }
+  }
 })();

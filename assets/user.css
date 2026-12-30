@@ -1,0 +1,266 @@
+/* 用户页 */
+.user-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(36px, 6vh, 72px) clamp(48px, 8vh, 88px);
+}
+
+.user-shell {
+  width: min(100% - var(--gutter) * 2, 520px);
+}
+
+.user-title {
+  margin: 0 0 clamp(18px, 3vh, 26px);
+  font-family: var(--serif);
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  animation: rise .6s var(--ease) both;
+}
+
+.user-guard {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.user-card {
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(18, 52, 59, .08);
+  animation: rise .6s var(--ease) both;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.user-row:first-child {
+  padding-top: 0;
+}
+
+.user-row-label {
+  flex: none;
+  min-width: 76px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.user-row-value {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.user-qq {
+  color: var(--ink-soft);
+  cursor: default;
+  user-select: none;
+}
+
+.user-qq.is-empty {
+  color: var(--line-strong);
+}
+
+.user-qq.is-editing {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  user-select: text;
+}
+
+.user-details {
+  margin-top: 6px;
+  padding-top: 14px;
+}
+
+.user-details-summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.user-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.user-details-summary::before {
+  content: "▸ ";
+  color: var(--blue);
+}
+
+.user-details[open] .user-details-summary::before {
+  content: "▾ ";
+}
+
+.user-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.user-link-button,
+.user-danger-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, color .15s;
+}
+
+.user-link-button:hover {
+  border-color: var(--blue);
+  background: var(--mist);
+}
+
+.user-danger-button {
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+
+.user-danger-button:hover {
+  background: var(--danger-soft);
+}
+
+/* 弹窗卡片 */
+.user-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 52, 59, .42);
+  backdrop-filter: blur(4px);
+}
+
+.user-modal[hidden] {
+  display: none;
+}
+
+.user-modal-card {
+  width: min(100%, 400px);
+  padding: clamp(22px, 5vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 26px 60px rgba(18, 52, 59, .18);
+  animation: rise .35s var(--ease) both;
+}
+
+.user-modal-title {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.user-modal-title-danger {
+  color: var(--danger);
+}
+
+.user-modal-text {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.user-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-field label {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+
+.user-field input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-color: var(--blue);
+}
+
+.user-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.user-text-button {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.user-text-button:hover {
+  color: var(--ink);
+}
+
+.user-text-button-danger {
+  color: var(--danger);
+}
+
+.user-solid-danger-button {
+  min-height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--danger);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.user-solid-danger-button:disabled,
+.user-text-button:disabled {
+  opacity: .55;
+  cursor: default;
+}

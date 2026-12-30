@@ -52,7 +52,44 @@
       return card;
     };
 
-    grid.replaceChildren(...episodes.map(makeCard));
+    /* 分批渲染：先放一小批，滚动到底部附近再追加，降低瞬时加载压力 */
+    const BATCH = 12;
+    let cursor = 0;
+
+    const appendBatch = () => {
+      const slice = episodes.slice(cursor, cursor + BATCH);
+      if (!slice.length) {
+        return false;
+      }
+      const fragment = document.createDocumentFragment();
+      slice.forEach((episode) => fragment.append(makeCard(episode)));
+      grid.append(fragment);
+      cursor += slice.length;
+      return cursor < episodes.length;
+    };
+
+    appendBatch();
+
+    if ("IntersectionObserver" in window) {
+      const sentinel = document.createElement("div");
+      sentinel.className = "manga-sentinel";
+      sentinel.setAttribute("aria-hidden", "true");
+      grid.after(sentinel);
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          return;
+        }
+        if (!appendBatch()) {
+          observer.disconnect();
+          sentinel.remove();
+        }
+      }, { rootMargin: "600px 0px" });
+      observer.observe(sentinel);
+    } else {
+      while (appendBatch()) {
+        /* 不支持 IntersectionObserver 时一次性补完 */
+      }
+    }
     return;
   }
 

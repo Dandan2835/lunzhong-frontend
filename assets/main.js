@@ -141,7 +141,7 @@
     if (username) {
       if (login) {
         login.textContent = username;
-        login.href = "/login/";
+        login.href = "/user/";
         login.title = "已登录：" + username;
         login.hidden = false;
       }
@@ -153,7 +153,7 @@
 
     if (login) {
       login.textContent = "登录";
-      login.href = isAuthPage ? "/login/" : "/login/?next=" + encodeURIComponent(current);
+      login.href = isAuthPage ? "/login/" : "/user/";
       login.title = "";
       login.hidden = false;
     }

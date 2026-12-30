@@ -7,7 +7,7 @@
   const rawNext = new URLSearchParams(location.search).get("next") || "";
   const next = rawNext.startsWith("/") && !rawNext.startsWith("//") && !rawNext.startsWith("/login/") && !rawNext.startsWith("/register/")
     ? rawNext
-    : "/";
+    : "/user/";
 
   const session = document.querySelector("[data-auth-session]");
   const sessionName = document.querySelector("[data-auth-session-name]");
@@ -94,7 +94,7 @@
         if (!response.ok) {
           throw new Error(data?.error || "登录失败，请稍后再试。");
         }
-        window.location.href = next;
+        window.location.href = "/user/";
       } catch (exception) {
         setStatus(status, exception.message || "登录失败，请稍后再试。", "error");
       } finally {
@@ -153,7 +153,7 @@
         if (!response.ok) {
           throw new Error(data?.error || "注册失败，请稍后再试。");
         }
-        window.location.href = next;
+        window.location.href = "/user/";
       } catch (exception) {
         setStatus(status, exception.message || "注册失败，请稍后再试。", "error");
       } finally {
