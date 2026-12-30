@@ -109,6 +109,24 @@
     }
   });
 
+  /* ---- 登出 ---- */
+
+  const logoutButton = document.querySelector("[data-user-logout]");
+  if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+      try {
+        const response = await fetch("/api/auth/logout", { method: "POST", headers: { Accept: "application/json" } });
+        if (!response.ok) {
+          throw new Error("logout failed");
+        }
+        window.location.href = "/";
+      } catch {
+        logoutButton.disabled = false;
+      }
+    });
+  }
+
   /* ---- 弹窗 ---- */
 
   const openModal = (modal) => {

@@ -264,3 +264,27 @@
   opacity: .55;
   cursor: default;
 }
+
+.user-logout-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+
+.user-logout-button:hover {
+  border-color: var(--blue);
+  background: var(--mist);
+}
+
+.user-logout-button:disabled {
+  opacity: .55;
+  cursor: default;
+}
