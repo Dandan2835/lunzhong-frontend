@@ -153,7 +153,7 @@
 
     if (login) {
       login.textContent = "登录";
-      login.href = isAuthPage ? "/login/" : "/user/";
+      login.href = "/login/";
       login.title = "";
       login.hidden = false;
     }
